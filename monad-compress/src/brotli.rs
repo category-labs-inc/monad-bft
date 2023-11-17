@@ -4,6 +4,8 @@ use brotli::{CompressorWriter, Decompressor};
 
 use crate::CompressionAlgo;
 
+pub const MAX_COMPRESSION_LEVEL: u32 = 11;
+
 pub struct BrotliCompression {
     // quality range 0..=11
     quality: u32,
@@ -29,7 +31,7 @@ impl CompressionAlgo for BrotliCompression {
 
     fn new(quality: u32, window_bits: u32) -> Self {
         Self {
-            quality,
+            quality: quality.min(MAX_COMPRESSION_LEVEL),
             window_bits,
         }
     }
