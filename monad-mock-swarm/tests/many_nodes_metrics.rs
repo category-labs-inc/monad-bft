@@ -9,8 +9,8 @@ use monad_consensus_types::{
 use monad_crypto::certificate_signature::CertificateKeyPair;
 use monad_eth_reserve_balance::PassthruReserveBalanceCache;
 use monad_mock_swarm::{
-    mock_swarm::SwarmBuilder, node::NodeBuilder, swarm_relation::NoSerSwarm,
-    terminator::UntilTerminator, verifier::MockSwarmVerifier,
+    mock::TimestamperConfig, mock_swarm::SwarmBuilder, node::NodeBuilder,
+    swarm_relation::NoSerSwarm, terminator::UntilTerminator, verifier::MockSwarmVerifier,
 };
 use monad_router_scheduler::{NoSerRouterConfig, RouterSchedulerBuilder};
 use monad_testutil::swarm::{make_state_configs, swarm_ledger_verification};
@@ -41,7 +41,7 @@ fn many_nodes_metrics() {
 
     tracing::subscriber::set_global_default(subscriber).expect("unable to set global subscriber");
 
-    let delta = Duration::from_millis(1);
+    let delta = Duration::from_millis(20);
     let state_configs = make_state_configs::<NoSerSwarm>(
         40, // num_nodes
         ValidatorSetFactory::default,
@@ -81,6 +81,7 @@ fn many_nodes_metrics() {
                     MockStateRootHashNop::new(validators.validators, SeqNum(2000)),
                     vec![GenericTransformer::Latency(LatencyTransformer::new(delta))],
                     vec![],
+                    TimestamperConfig::default(),
                     seed.try_into().unwrap(),
                 )
             })
