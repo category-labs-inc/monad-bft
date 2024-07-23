@@ -1,0 +1,19 @@
+[package]
+name = "monad-triedb-cache"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+bench = false
+
+[dependencies]
+monad-crypto = { path = "../monad-crypto" }
+monad-eth-reserve-balance = { path = "../monad-eth-reserve-balance" }
+monad-eth-types = { path = "../monad-eth-types" }
+monad-triedb = { path = "../monad-triedb" }
+monad-types = { path = "../monad-types" }
+sorted_vector_map = { workspace = true }
+alloy-rlp = { workspace = true }
+bytes = { workspace = true }
+rand = { workspace = true }
+tracing = { workspace = true }
