@@ -1,5 +1,3 @@
-use alloy_primitives::hex;
-
 use super::*;
 use crate::shared::ecmul::ECMul;
 
@@ -18,8 +16,7 @@ impl Generator for ECMulGenerator {
 
         for sender in accts {
             for _ in 0..self.tx_per_sender {
-                let tx = self.ecmul.construct_tx(sender, ctx.base_fee * 2);
-                println!("tx: 0x{}", hex::encode(alloy_rlp::encode(&tx)));
+                let tx = self.ecmul.construct_tx(sender, ctx.base_fee);
                 txs.push((tx, self.ecmul.addr));
             }
         }
