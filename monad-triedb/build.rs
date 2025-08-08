@@ -22,10 +22,14 @@ fn main() {
     let build_execution_lib =
         env::var("TRIEDB_TARGET").is_ok_and(|target| target == "triedb_driver");
     if build_execution_lib {
+        // monad-cxx must set this
+        let monad_execution_dir = env::var("DEP_MONAD_EXECUTION_CMAKE_BINARY_DIR").unwrap();
+
         let target = "triedb_driver";
 
         let dst = cmake::Config::new("triedb-driver")
-            .define("CMAKE_BUILD_TARGET", target)
+            .define("BUILD_SHARED_LIBS", "ON")
+            .define("MONAD_EXECUTION_DIR", monad_execution_dir)
             .build_target(target)
             .build();
 
